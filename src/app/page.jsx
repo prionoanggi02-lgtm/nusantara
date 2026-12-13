@@ -93,18 +93,18 @@ function HomeContent() {
             </div>
 
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-md text-center space-y-4">
-                <div className="flex items-center justify-center py-2">
+              <div className="w-full max-w-md text-center space-y-2.5">
+                <div className="flex items-center justify-center">
                   <img
                     src="/images/logo.png"
                     alt="Nusantara Travel & Rent Car"
-                    width={320}
-                    height={320}
+                    width={280}
+                    height={261}
                     fetchPriority="high"
-                    className="w-64 sm:w-80 h-auto object-contain"
+                    className="w-56 sm:w-64 h-auto object-contain"
                   />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <h2 className="text-xl font-extrabold text-slate-900">Executive Shuttle &amp; Rent Car</h2>
                   <p className="text-sm text-slate-600 max-w-sm mx-auto">
                     Armada terawat, driver berlisensi, beroperasi setiap hari dengan jadwal keberangkatan pagi dan sore.
