@@ -1,0 +1,21 @@
+# Dependencies & Next.js build
+node_modules/
+.next/
+out/
+
+# Environment variables
+.env
+.env.local
+.env*.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & local PDFs
+*.log
+*.pdf
+downloads/
