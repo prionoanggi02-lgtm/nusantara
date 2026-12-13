@@ -335,7 +335,7 @@ function CheckoutContent() {
                             isOccupied
                               ? 'bg-slate-200 text-slate-600 border border-slate-300'
                               : isSelected
-                              ? 'bg-[#0F3562] text-white border-2 border-[#0F3562]'
+                              ? 'bg-[#102858] text-white border-2 border-[#102858]'
                               : 'bg-white hover:bg-sky-50 text-slate-900 border-2 border-sky-700'
                           }`}
                         >
@@ -397,13 +397,13 @@ function CheckoutContent() {
                 </div>
                 <div className="pt-2 border-t border-slate-200 flex justify-between items-center text-sm">
                   <span className="font-bold text-slate-900">Total Biaya:</span>
-                  <span className="font-black text-xl text-[#0F3562] font-mono">{formatRupiah(totalPrice)}</span>
+                  <span className="font-black text-xl text-[#102858] font-mono">{formatRupiah(totalPrice)}</span>
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="min-h-[48px] w-full py-3.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm text-center block transition-colors"
+                className="min-h-[48px] w-full py-3.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm text-center block transition-colors"
               >
                 Lanjut ke Pembayaran VA / QRIS
               </button>

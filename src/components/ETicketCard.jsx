@@ -31,7 +31,7 @@ export default function ETicketCard({ booking }) {
       <div className="ticket-notch-right" />
 
       {/* Top Branding Bar */}
-      <div className="bg-sky-50 border-b border-sky-200 p-6 sm:p-8 text-slate-900">
+      <div className="bg-sky-50 border-b-2 border-gold-400/60 p-6 sm:p-8 text-slate-900">
         <div className="ticket-header-row flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-4">
             <div className="h-16 w-16 flex items-center justify-center shrink-0">
@@ -44,10 +44,10 @@ export default function ETicketCard({ booking }) {
               />
             </div>
             <div>
-              <span className="text-xs uppercase tracking-widest text-sky-700 font-bold block">
+              <span className="text-xs uppercase tracking-widest text-gold-600 font-bold block">
                 {isRental ? 'Bukti Reservasi Rental Resmi' : 'Boarding Pass Resmi'}
               </span>
-              <h2 className="text-2xl font-black tracking-tight text-slate-900">
+              <h2 className="text-2xl font-black tracking-tight text-[#102858]">
                 {isRental ? 'NUSANTARA RENT CAR' : 'NUSANTARA TRAVEL'}
               </h2>
             </div>
@@ -256,7 +256,7 @@ export default function ETicketCard({ booking }) {
 
         <Link
           href="/"
-          className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white text-sm font-bold transition-colors"
+          className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white text-sm font-bold transition-colors"
         >
           <span>Kembali ke Beranda</span>
         </Link>

@@ -90,7 +90,7 @@ function CekPesananContent() {
           />
           <button
             type="submit"
-            className="min-h-[44px] px-5 py-2.5 bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm rounded-xl transition-colors shrink-0"
+            className="min-h-[44px] px-5 py-2.5 bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm rounded-xl transition-colors shrink-0"
           >
             Cari Pesanan
           </button>

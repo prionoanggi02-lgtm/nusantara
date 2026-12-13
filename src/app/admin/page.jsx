@@ -446,10 +446,10 @@ export default function AdminDashboardPage() {
                 />
               </div>
               <div>
-                <span className="text-base font-black text-slate-900 tracking-tight block leading-tight">
+                <span className="text-base font-black text-[#102858] tracking-tight block leading-tight">
                   NUSANTARA
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 uppercase tracking-wider mt-0.5">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-600 uppercase tracking-wider mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-700" aria-hidden="true" />
                   Admin Panel
                 </span>
@@ -523,7 +523,7 @@ export default function AdminDashboardPage() {
         <div className="hidden lg:block p-4 border-t border-slate-200 space-y-2 bg-slate-50">
           <Link
             href="/"
-            className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-xs transition-colors"
+            className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-xs transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Kembali ke Customer</span>
@@ -751,7 +751,7 @@ export default function AdminDashboardPage() {
                       onClick={() => setOrderFilter(f.key)}
                       className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
                         orderFilter === f.key
-                          ? 'bg-[#0F3562] text-white'
+                          ? 'bg-[#102858] text-white'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
@@ -800,7 +800,7 @@ export default function AdminDashboardPage() {
                         setOrderFilter('all');
                         setOrderSearch('');
                       }}
-                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white text-xs font-bold transition-colors"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white text-xs font-bold transition-colors"
                     >
                       Reset Filter Pesanan
                     </button>
@@ -1100,7 +1100,7 @@ export default function AdminDashboardPage() {
                               <div className="flex-1 min-w-0 space-y-1.5">
                                 <label
                                   htmlFor="fleet-upload"
-                                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white text-xs font-bold cursor-pointer"
+                                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white text-xs font-bold cursor-pointer"
                                 >
                                   <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                                   <span>Upload Foto Mobil</span>
@@ -1286,7 +1286,7 @@ export default function AdminDashboardPage() {
                       <div className="flex gap-2">
                         <button
                           type="submit"
-                          className="min-h-[44px] flex-1 py-3 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors"
+                          className="min-h-[44px] flex-1 py-3 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors"
                         >
                           <Save className="w-4 h-4" aria-hidden="true" />
                           <span>
@@ -1328,7 +1328,7 @@ export default function AdminDashboardPage() {
                         onClick={() => setFleetFilter(cat)}
                         className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${
                           fleetFilter === cat
-                            ? 'bg-[#0F3562] text-white'
+                            ? 'bg-[#102858] text-white'
                             : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                         }`}
                       >
@@ -1344,7 +1344,7 @@ export default function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setFleetFilter('all')}
-                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white text-xs font-bold transition-colors"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white text-xs font-bold transition-colors"
                     >
                       Tampilkan Semua Armada
                     </button>

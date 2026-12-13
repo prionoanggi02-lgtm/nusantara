@@ -225,7 +225,7 @@ function PembayaranContent() {
                 <span className="text-emerald-700 font-bold">Verifikasi Otomatis • Bebas Kode Unik</span>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="text-3xl font-black text-[#0F3562] font-mono">{formatRupiah(totalPrice)}</span>
+                <span className="text-3xl font-black text-[#102858] font-mono">{formatRupiah(totalPrice)}</span>
                 <button
                   type="button"
                   onClick={() => handleCopy(String(totalPrice), 'amount')}
@@ -254,7 +254,7 @@ function PembayaranContent() {
                       key={ch.id}
                       htmlFor={`pay-channel-${ch.id}`}
                       className={`relative flex items-center p-4 rounded-2xl border-2 cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky-700 has-[:focus-visible]:ring-offset-2 ${
-                        active ? 'border-[#0F3562] bg-sky-50/60' : 'border-slate-200 hover:border-sky-700 bg-white'
+                        active ? 'border-[#102858] bg-sky-50/60' : 'border-slate-200 hover:border-sky-700 bg-white'
                       }`}
                     >
                       <input
@@ -337,7 +337,7 @@ function PembayaranContent() {
                       Nomor Virtual Account
                     </span>
                     <span className="text-sm font-extrabold text-slate-900 block">{selectedChannel.bankName}</span>
-                    <span className="font-mono text-xl font-black text-[#0F3562] block tracking-wide">
+                    <span className="font-mono text-xl font-black text-[#102858] block tracking-wide">
                       {selectedChannel.accountNumber}
                     </span>
                     <span className="text-xs text-slate-700 block">a.n {selectedChannel.accountHolder}</span>
@@ -346,7 +346,7 @@ function PembayaranContent() {
                 <button
                   type="button"
                   onClick={() => handleCopy(selectedChannel.accountNumber.replace(/\s+/g, ''), 'va')}
-                  className="min-h-[44px] text-xs px-4 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold shrink-0 transition-colors"
+                  className="min-h-[44px] text-xs px-4 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold shrink-0 transition-colors"
                 >
                   {copiedTarget === 'va' ? 'Tersalin!' : 'Salin Nomor VA'}
                 </button>
@@ -401,7 +401,7 @@ function PembayaranContent() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[52px] w-full py-3.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-base transition-colors disabled:opacity-60"
+                className="min-h-[52px] w-full py-3.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-base transition-colors disabled:opacity-60"
               >
                 {submitting ? 'Menghubungkan ke Midtrans...' : 'Konfirmasi Pembayaran VA / QRIS'}
               </button>

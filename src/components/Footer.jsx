@@ -21,8 +21,8 @@ export default function Footer() {
                   />
                 </div>
                 <div>
-                  <span className="text-lg font-extrabold text-slate-900 tracking-tight block">NUSANTARA</span>
-                  <span className="text-xs text-sky-700 font-semibold">Travel &amp; Rent Car Resmi</span>
+                  <span className="text-lg font-extrabold text-[#102858] tracking-tight block">NUSANTARA</span>
+                  <span className="text-xs text-gold-600 font-bold">Travel &amp; Rent Car Resmi</span>
                 </div>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
@@ -65,7 +65,7 @@ export default function Footer() {
 
       <Link
         href="/admin/login"
-        className="no-print fixed bottom-5 right-5 z-40 min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-xs shadow-lg border border-white/15 transition-colors"
+        className="no-print fixed bottom-5 right-5 z-40 min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-xs shadow-lg border border-gold-400/40 transition-colors"
       >
         <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>Portal Admin</span>

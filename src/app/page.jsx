@@ -36,13 +36,13 @@ function HomeContent() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6 text-left">
-              <p className="text-xs font-bold text-sky-700 uppercase tracking-widest">
+              <span className="inline-block px-3.5 py-1.5 rounded-full bg-gold-50 border border-gold-200 text-xs font-bold text-gold-700 uppercase tracking-widest">
                 PT Nusantara Travel &amp; Rent Car • Executive Shuttle &amp; Rent Car
-              </p>
+              </span>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-slate-900">
                 Perjalanan Aman, Nyaman &amp; Tepat Waktu Bersama{' '}
-                <span className="text-[#0F3562]">Nusantara Travel &amp; Rent Car</span>
+                <span className="text-[#102858]">Nusantara Travel &amp; Rent Car</span>
               </h1>
 
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -56,14 +56,14 @@ function HomeContent() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/tiket-travel"
-                  className="min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm transition-colors"
+                  className="min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm transition-colors"
                 >
                   Pesan Tiket Travel
                 </Link>
 
                 <Link
                   href="/rental-mobil"
-                  className="min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm border border-slate-300 transition-colors"
+                  className="min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-gold-50 hover:bg-gold-100 text-[#102858] font-bold text-sm border border-gold-300 transition-colors"
                 >
                   Katalog Rental Mobil
                 </Link>
@@ -78,15 +78,15 @@ function HomeContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200">
                 <div>
-                  <span className="text-2xl font-black text-[#0F3562] block font-mono">4 Kota Pool</span>
+                  <span className="text-2xl font-black text-[#102858] block font-mono">4 Kota Pool</span>
                   <span className="text-slate-600 text-xs block mt-0.5">Jakarta, Bekasi, Cirebon, Kuningan</span>
                 </div>
                 <div>
-                  <span className="text-2xl font-black text-[#0F3562] block font-mono">14 Kursi</span>
+                  <span className="text-2xl font-black text-[#102858] block font-mono">14 Kursi</span>
                   <span className="text-slate-600 text-xs block mt-0.5">HiAce Executive Reclining Seat</span>
                 </div>
                 <div>
-                  <span className="text-2xl font-black text-[#0F3562] block font-mono">VA &amp; QRIS</span>
+                  <span className="text-2xl font-black text-[#102858] block font-mono">VA &amp; QRIS</span>
                   <span className="text-slate-600 text-xs block mt-0.5">Pembayaran &amp; E-Ticket Digital</span>
                 </div>
               </div>
@@ -119,7 +119,7 @@ function HomeContent() {
       {/* Keunggulan Layanan */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12 space-y-2">
-          <span className="text-xs font-bold text-sky-700 uppercase tracking-widest block">
+          <span className="text-xs font-bold text-gold-600 uppercase tracking-widest block">
             Standar Operasional
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -132,7 +132,7 @@ function HomeContent() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-gold-50 border border-gold-200 flex items-center justify-center text-gold-600 shrink-0">
               <Route className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -144,7 +144,7 @@ function HomeContent() {
           </div>
 
           <div className="p-6 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-gold-50 border border-gold-200 flex items-center justify-center text-gold-600 shrink-0">
               <ShieldCheck className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -156,7 +156,7 @@ function HomeContent() {
           </div>
 
           <div className="p-6 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-gold-50 border border-gold-200 flex items-center justify-center text-gold-600 shrink-0">
               <Users className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -168,7 +168,7 @@ function HomeContent() {
           </div>
 
           <div className="p-6 rounded-2xl bg-white border border-slate-200 flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-gold-50 border border-gold-200 flex items-center justify-center text-gold-600 shrink-0">
               <Ticket className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -186,7 +186,7 @@ function HomeContent() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div className="max-w-2xl space-y-2">
-              <span className="text-xs font-bold text-sky-700 uppercase tracking-widest block">
+              <span className="text-xs font-bold text-gold-600 uppercase tracking-widest block">
                 Galeri Unit Kendaraan
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
@@ -209,7 +209,7 @@ function HomeContent() {
               )}
               <Link
                 href="/rental-mobil"
-                className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-xs transition-colors"
+                className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-xs transition-colors"
               >
                 Buka Menu Rental Mobil
               </Link>
@@ -283,14 +283,14 @@ function HomeContent() {
                       <span className="text-xs text-slate-600 font-medium">
                         {isHiace ? 'Tarif / Hari (+ Driver):' : 'Tarif / Hari:'}
                       </span>
-                      <span className="text-lg font-black text-[#0F3562] font-mono">
+                      <span className="text-lg font-black text-[#102858] font-mono">
                         {formatRupiah(displayPrice)}
                       </span>
                     </div>
                     {isAvailable ? (
                       <Link
                         href={`/rental-checkout?unit=${encodeURIComponent(u.id)}`}
-                        className="min-h-[44px] w-full py-3 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm flex items-center justify-center transition-colors"
+                        className="min-h-[44px] w-full py-3 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm flex items-center justify-center transition-colors"
                       >
                         Sewa {u.name}
                       </Link>
@@ -330,7 +330,7 @@ function HomeContent() {
         <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 text-slate-900">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
-              <span className="text-xs font-bold text-sky-700 uppercase tracking-widest block">
+              <span className="text-xs font-bold text-gold-600 uppercase tracking-widest block">
                 Jaringan Pool Resmi
               </span>
               <h2 className="text-3xl font-black text-slate-900">Rute Reguler Nusantara Travel</h2>
@@ -353,7 +353,7 @@ function HomeContent() {
               <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
                 <Link
                   href="/tiket-travel"
-                  className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm transition-colors"
+                  className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm transition-colors"
                 >
                   Buka Jadwal &amp; Tiket Travel
                 </Link>

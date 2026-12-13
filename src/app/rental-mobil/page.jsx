@@ -72,7 +72,7 @@ export default function RentalMobilPage() {
             <div className="pt-2 flex justify-center gap-3">
               <Link
                 href="/tiket-travel"
-                className="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white text-sm font-bold transition-colors"
+                className="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white text-sm font-bold transition-colors"
               >
                 Lihat Jadwal Travel
               </Link>
@@ -152,7 +152,7 @@ export default function RentalMobilPage() {
                       <span className="text-xs text-slate-600 block font-medium">
                         {isHiace ? 'Tarif / Hari (Unit + Driver):' : 'Tarif Sewa / Hari:'}
                       </span>
-                      <span className="text-xl font-black text-[#0F3562] font-mono">{formatRupiah(displayPrice)}</span>
+                      <span className="text-xl font-black text-[#102858] font-mono">{formatRupiah(displayPrice)}</span>
                       {isHiace && (
                         <span className="text-xs text-slate-600 block">
                           Unit {formatRupiah(u.price)} + Driver Rp 200.000
@@ -163,7 +163,7 @@ export default function RentalMobilPage() {
                     {isAvailable ? (
                       <Link
                         href={`/rental-checkout?unit=${encodeURIComponent(u.id)}`}
-                        className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white text-xs font-bold transition-colors shrink-0"
+                        className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white text-xs font-bold transition-colors shrink-0"
                       >
                         Sewa Unit Ini
                       </Link>

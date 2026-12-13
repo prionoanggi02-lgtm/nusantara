@@ -74,7 +74,7 @@ export default function PembayaranSuksesPage() {
           <div className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-3">
             <Link
               href="/cek-pesanan?show=latest"
-              className="min-h-[48px] w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
+              className="min-h-[48px] w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
             >
               <Ticket className="w-5 h-5" aria-hidden="true" />
               <span>Lihat &amp; Cetak E-Ticket Resmi</span>

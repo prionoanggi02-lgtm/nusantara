@@ -3,12 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --brand-navy: #0f3562;
-  --brand-navy-hover: #0a2547;
-  --primary: #0369a1;
-  --primary-hover: #075985;
-  --primary-dark: #0c4a6e;
-  --accent: #b45309;
+  --brand-navy: #102858;
+  --brand-navy-hover: #0b1d42;
+  --primary: #102858;
+  --primary-hover: #0b1d42;
+  --primary-dark: #081633;
+  --accent: #d89520;
+  --accent-dark: #b87a14;
   --success: #047857;
   --bg-light: #f8fafc;
   --surface: #ffffff;
@@ -121,7 +122,7 @@ body {
   border-color: var(--primary);
   background-color: var(--primary);
   color: white;
-  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
+  box-shadow: 0 0 0 4px rgba(216, 149, 32, 0.25);
 }
 
 .step-item.completed .step-circle {

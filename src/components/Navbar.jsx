@@ -14,8 +14,8 @@ export default function Navbar({ onOpenCS }) {
   const navClass = (active) =>
     `min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap ${
       active
-        ? 'text-sky-700 font-extrabold bg-sky-50 border border-sky-200'
-        : 'text-slate-700 hover:text-sky-700 hover:bg-slate-100'
+        ? 'text-[#102858] font-extrabold bg-gold-50 border border-gold-200'
+        : 'text-slate-700 hover:text-[#102858] hover:bg-slate-100'
     }`;
 
   return (
@@ -33,10 +33,10 @@ export default function Navbar({ onOpenCS }) {
               />
             </div>
             <div>
-              <span className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight block leading-tight">
+              <span className="text-lg sm:text-xl font-extrabold text-[#102858] tracking-tight block leading-tight">
                 NUSANTARA
               </span>
-              <span className="text-xs font-semibold text-sky-700 tracking-wider uppercase block">
+              <span className="text-xs font-bold text-gold-600 tracking-wider uppercase block">
                 Travel &amp; Rent Car
               </span>
             </div>
@@ -68,7 +68,7 @@ export default function Navbar({ onOpenCS }) {
 
             <Link
               href="/tiket-travel"
-              className="hidden sm:inline-flex min-h-[44px] items-center justify-center px-5 py-2.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-semibold text-sm transition-colors"
+              className="hidden sm:inline-flex min-h-[44px] items-center justify-center px-5 py-2.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-semibold text-sm transition-colors"
             >
               Pesan Tiket
             </Link>

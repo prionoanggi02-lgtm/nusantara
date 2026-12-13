@@ -260,7 +260,7 @@ export default function TiketTravelPage() {
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full h-12 bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold px-6 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
+                  className="w-full h-12 bg-[#102858] hover:bg-[#0B1D42] text-white font-bold px-6 rounded-xl transition-colors flex items-center justify-center gap-2 text-sm"
                 >
                   <Search className="w-4 h-4" aria-hidden="true" />
                   <span>Cari Jadwal</span>
@@ -306,7 +306,7 @@ export default function TiketTravelPage() {
               <button
                 type="button"
                 onClick={() => setDateStr(tomorrowStr)}
-                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-xs shrink-0 transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-xs shrink-0 transition-colors"
               >
                 <Calendar className="w-4 h-4" aria-hidden="true" />
                 <span>Pesan untuk Besok ({tomorrowFormatted})</span>
@@ -402,10 +402,10 @@ export default function TiketTravelPage() {
                             <>
                               <span className="text-sm font-bold text-slate-700 block">{formatRupiah(s.price)}</span>
                               <span className="text-xs text-slate-600 block">× {passengers} penumpang</span>
-                              <span className="text-2xl font-black text-[#0F3562] block">{formatRupiah(totalPrice)}</span>
+                              <span className="text-2xl font-black text-[#102858] block">{formatRupiah(totalPrice)}</span>
                             </>
                           ) : (
-                            <span className="text-2xl font-black text-[#0F3562] block">{formatRupiah(s.price)}</span>
+                            <span className="text-2xl font-black text-[#102858] block">{formatRupiah(s.price)}</span>
                           )}
                         </div>
 
@@ -424,7 +424,7 @@ export default function TiketTravelPage() {
                         ) : (
                           <Link
                             href={checkoutHref}
-                            className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm transition-colors"
+                            className="min-h-[44px] inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm transition-colors"
                           >
                             Pilih Kursi &amp; Pesan
                           </Link>

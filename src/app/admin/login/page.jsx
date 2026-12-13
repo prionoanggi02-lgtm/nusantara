@@ -169,7 +169,7 @@ export default function AdminLoginPage() {
 
             <button
               type="submit"
-              className="min-h-[48px] w-full py-3.5 rounded-xl bg-[#0F3562] hover:bg-[#0A2547] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
+              className="min-h-[48px] w-full py-3.5 rounded-xl bg-[#102858] hover:bg-[#0B1D42] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2"
             >
               <span>Masuk ke Admin Dashboard</span>
             </button>
