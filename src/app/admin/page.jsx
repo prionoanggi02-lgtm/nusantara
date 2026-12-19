@@ -679,7 +679,7 @@ export default function AdminDashboardPage() {
             </button>
 
             <span className="hidden lg:block px-3 pt-4 pb-2 text-xs font-bold text-royal-700 uppercase tracking-wider">
-              CRM &amp; Helpdesk
+              Helpdesk
             </span>
 
             <button
