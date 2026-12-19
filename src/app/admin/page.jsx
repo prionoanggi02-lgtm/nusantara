@@ -22,6 +22,9 @@ import {
   Save,
   Pencil,
   Trash2,
+  Users,
+  Headset,
+  BarChart3,
 } from 'lucide-react';
 import {
   ADMIN_BOOKINGS_KEY,
@@ -35,6 +38,23 @@ import {
   saveAdminBookings,
   saveFleet,
 } from '@/lib/storage';
+import {
+  CUSTOMERS_KEY,
+  TICKETS_KEY,
+  TICKET_REPLIES_KEY,
+  getCustomers,
+  getNextCustomerId,
+  getNextTicketId,
+  getTicketReplies,
+  getTickets,
+  resetCrmData,
+  saveCustomers,
+  saveTicketReplies,
+  saveTickets,
+} from '@/lib/crmStorage';
+import HelpdeskTicketsTab from '@/components/crm/HelpdeskTicketsTab';
+import CustomersTab from '@/components/crm/CustomersTab';
+import ServiceAnalyticsTab from '@/components/crm/ServiceAnalyticsTab';
 
 const PRESET_IMAGES = [
   { value: '/images/armada/avanza.jpg', label: 'Toyota Avanza (MPV)' },
@@ -53,6 +73,11 @@ export default function AdminDashboardPage() {
 
   const [fleetData, setFleetData] = useState([]);
   const [bookingsData, setBookingsData] = useState([]);
+  const [customersData, setCustomersData] = useState([]);
+  const [ticketsData, setTicketsData] = useState([]);
+  const [repliesData, setRepliesData] = useState([]);
+  const [deepLinkTicketId, setDeepLinkTicketId] = useState(null);
+  const [deepLinkCustomerId, setDeepLinkCustomerId] = useState(null);
   const [orderFilter, setOrderFilter] = useState('all');
   const [orderSearch, setOrderSearch] = useState('');
   const [fleetFilter, setFleetFilter] = useState('all');
@@ -97,11 +122,22 @@ export default function AdminDashboardPage() {
     const syncAll = () => {
       setFleetData(getFleet());
       setBookingsData(getAdminBookings());
+      setCustomersData(getCustomers());
+      setTicketsData(getTickets());
+      setRepliesData(getTicketReplies());
     };
     syncAll();
 
     const onStorage = (e) => {
-      if (e.key === FLEET_KEY || e.key === ADMIN_BOOKINGS_KEY) syncAll();
+      if (
+        e.key === FLEET_KEY ||
+        e.key === ADMIN_BOOKINGS_KEY ||
+        e.key === CUSTOMERS_KEY ||
+        e.key === TICKETS_KEY ||
+        e.key === TICKET_REPLIES_KEY
+      ) {
+        syncAll();
+      }
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -121,14 +157,134 @@ export default function AdminDashboardPage() {
   }
 
   function handleResetDemo() {
-    if (!window.confirm('Reset data armada dan pesanan admin ke data bawaan?')) return;
+    if (!window.confirm('Reset data armada, pesanan, dan CRM Helpdesk ke data bawaan?')) return;
     const f = JSON.parse(JSON.stringify(DEFAULT_FLEET));
     const b = JSON.parse(JSON.stringify(DEFAULT_ADMIN_BOOKINGS));
     saveFleet(f);
     saveAdminBookings(b);
     setFleetData(f);
     setBookingsData(b);
+    const crm = resetCrmData();
+    setCustomersData(crm.customers);
+    setTicketsData(crm.tickets);
+    setRepliesData(crm.replies);
     showToast('Data berhasil dikembalikan ke kondisi awal.', 'success');
+  }
+
+  function handleCreateTicket(payload) {
+    const nowIso = new Date().toISOString();
+    const newId = getNextTicketId(ticketsData);
+    const newTicket = {
+      id: newId,
+      customerId: payload.customerId,
+      customerName: payload.customerName,
+      bookingCode: payload.bookingCode || '',
+      category: payload.category,
+      priority: payload.priority,
+      status: 'Open',
+      subject: payload.subject,
+      description: payload.description,
+      assignedTo: payload.assignedTo || 'CS Operasional',
+      csatRating: null,
+      csatFeedback: '',
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      resolvedAt: null,
+    };
+    const updatedTickets = [newTicket, ...ticketsData];
+    saveTickets(updatedTickets);
+    setTicketsData(updatedTickets);
+
+    const sysReply = {
+      id: `RPL-${Date.now()}`,
+      ticketId: newId,
+      senderRole: 'system',
+      senderName: 'Sistem Helpdesk',
+      message: `Tiket ${newId} dibuat oleh ${adminName || 'Admin'} dengan prioritas ${payload.priority}.`,
+      isInternal: false,
+      createdAt: nowIso,
+    };
+    const updatedReplies = [...repliesData, sysReply];
+    saveTicketReplies(updatedReplies);
+    setRepliesData(updatedReplies);
+
+    showToast(`✓ Tiket ${newId} berhasil ditambahkan.`, 'success');
+    return newTicket;
+  }
+
+  function handleUpdateTicket(ticketId, patch) {
+    const updated = ticketsData.map((t) => (t.id === ticketId ? { ...t, ...patch } : t));
+    saveTickets(updated);
+    setTicketsData(updated);
+    if (patch.csatRating) {
+      showToast(`✓ Rating kepuasan (${patch.csatRating}/5) tersimpan untuk ${ticketId}.`, 'success');
+    } else if (patch.status) {
+      showToast(`✓ Status tiket ${ticketId} diubah ke ${patch.status}.`, 'success');
+    }
+  }
+
+  function handleDeleteTicket(ticketId) {
+    const updatedTickets = ticketsData.filter((t) => t.id !== ticketId);
+    const updatedReplies = repliesData.filter((r) => r.ticketId !== ticketId);
+    saveTickets(updatedTickets);
+    saveTicketReplies(updatedReplies);
+    setTicketsData(updatedTickets);
+    setRepliesData(updatedReplies);
+    showToast(`Tiket ${ticketId} berhasil dihapus.`, 'warning');
+  }
+
+  function handleAddReply({ ticketId, senderRole, senderName, message, isInternal }) {
+    const nowIso = new Date().toISOString();
+    const newReply = {
+      id: `RPL-${Date.now()}-${Math.floor(Math.random() * 100)}`,
+      ticketId,
+      senderRole,
+      senderName,
+      message,
+      isInternal: Boolean(isInternal),
+      createdAt: nowIso,
+    };
+    const updatedReplies = [...repliesData, newReply];
+    saveTicketReplies(updatedReplies);
+    setRepliesData(updatedReplies);
+
+    const updatedTickets = ticketsData.map((t) => (t.id === ticketId ? { ...t, updatedAt: nowIso } : t));
+    saveTickets(updatedTickets);
+    setTicketsData(updatedTickets);
+  }
+
+  function handleSaveCustomer(payload) {
+    if (payload.id) {
+      const updated = customersData.map((c) => (c.id === payload.id ? { ...c, ...payload } : c));
+      saveCustomers(updated);
+      setCustomersData(updated);
+      showToast(`✓ Profil pelanggan "${payload.name}" diperbarui.`, 'success');
+    } else {
+      const newCust = {
+        id: getNextCustomerId(customersData),
+        name: payload.name,
+        phone: payload.phone,
+        email: payload.email || '',
+        segment: payload.segment || 'Regular',
+        address: payload.address || '',
+        notes: payload.notes || '',
+        createdAt: new Date().toISOString(),
+      };
+      const updated = [newCust, ...customersData];
+      saveCustomers(updated);
+      setCustomersData(updated);
+      showToast(`✓ Pelanggan baru "${payload.name}" ditambahkan (${newCust.id}).`, 'success');
+    }
+  }
+
+  function handleOpenTicketDetail(ticketId) {
+    setDeepLinkTicketId(ticketId);
+    setActiveTab('helpdesk');
+  }
+
+  function handleCreateTicketForCustomer(customerId) {
+    setDeepLinkCustomerId(customerId);
+    setActiveTab('helpdesk');
   }
 
   function releaseFleetForBooking(booking) {
@@ -380,6 +536,10 @@ export default function AdminDashboardPage() {
     () => fleetData.filter((f) => f.status === 'Tersedia').length,
     [fleetData]
   );
+  const activeTicketsCount = useMemo(
+    () => ticketsData.filter((t) => t.status === 'Open' || t.status === 'In Progress').length,
+    [ticketsData]
+  );
 
   const filteredOrders = useMemo(() => {
     const q = orderSearch.trim().toLowerCase();
@@ -517,6 +677,59 @@ export default function AdminDashboardPage() {
                 {fleetData.length}
               </span>
             </button>
+
+            <span className="hidden lg:block px-3 pt-4 pb-2 text-xs font-bold text-royal-700 uppercase tracking-wider">
+              CRM &amp; Helpdesk
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('customers')}
+              className={`min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap text-left w-auto lg:w-full border ${
+                activeTab === 'customers'
+                  ? 'bg-royal-50 text-royal-700 border-royal-200'
+                  : 'text-slate-700 hover:bg-royal-50/50 border-transparent'
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Data Pelanggan</span>
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-xs font-black bg-royal-100 text-royal-800">
+                {customersData.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('helpdesk')}
+              className={`min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap text-left w-auto lg:w-full border ${
+                activeTab === 'helpdesk'
+                  ? 'bg-royal-50 text-royal-700 border-royal-200'
+                  : 'text-slate-700 hover:bg-royal-50/50 border-transparent'
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <Headset className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Helpdesk / Tiket</span>
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-xs font-black bg-cerulean-100 text-cerulean-800">
+                {activeTicketsCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('analytics')}
+              className={`min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap text-left w-auto lg:w-full border ${
+                activeTab === 'analytics'
+                  ? 'bg-royal-50 text-royal-700 border-royal-200'
+                  : 'text-slate-700 hover:bg-royal-50/50 border-transparent'
+              }`}
+            >
+              <BarChart3 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Analisis Layanan</span>
+            </button>
           </nav>
         </div>
 
@@ -559,14 +772,26 @@ export default function AdminDashboardPage() {
                   ? 'Dashboard Ringkas'
                   : activeTab === 'orders'
                   ? 'Data Pesanan (Operasional & Handover)'
-                  : 'Kelola Armada & Paket Travel'}
+                  : activeTab === 'fleet'
+                  ? 'Kelola Armada & Paket Travel'
+                  : activeTab === 'customers'
+                  ? 'Database Pelanggan (CRM)'
+                  : activeTab === 'helpdesk'
+                  ? 'Helpdesk / Manajemen Tiket'
+                  : 'Analisis Layanan & CSAT'}
               </h1>
               <p className="text-xs text-slate-600 mt-0.5">
                 {activeTab === 'dashboard'
                   ? 'Ringkasan performa pendapatan, pesanan aktif, dan ketersediaan armada Nusantara Travel & Rent Car.'
                   : activeTab === 'orders'
                   ? 'Pantau pesanan masuk, pembayaran otomatis VA/QRIS, dan aksi penyelesaian sewa.'
-                  : 'Tambah, ubah detail/harga/foto, ubah status ketersediaan, atau hapus unit.'}
+                  : activeTab === 'fleet'
+                  ? 'Tambah, ubah detail/harga/foto, ubah status ketersediaan, atau hapus unit.'
+                  : activeTab === 'customers'
+                  ? 'Profil pelanggan terintegrasi dengan riwayat pesanan dan riwayat tiket keluhan.'
+                  : activeTab === 'helpdesk'
+                  ? 'Catat, lacak, tanggapi keluhan pelanggan, dan kelola rating kepuasan (CSAT).'
+                  : 'Statistik tiket masuk, penyelesaian, kategori keluhan, CSAT, dan rata-rata waktu respons.'}
               </p>
             </div>
 
@@ -1428,6 +1653,47 @@ export default function AdminDashboardPage() {
                 )}
               </div>
             </div>
+          )}
+
+          {/* TAB 4: DATA PELANGGAN (CRM) */}
+          {activeTab === 'customers' && (
+            <CustomersTab
+              customers={customersData}
+              bookings={bookingsData}
+              tickets={ticketsData}
+              onSaveCustomer={handleSaveCustomer}
+              onOpenTicketDetail={handleOpenTicketDetail}
+              onCreateTicketForCustomer={handleCreateTicketForCustomer}
+            />
+          )}
+
+          {/* TAB 5: HELPDESK / TIKET */}
+          {activeTab === 'helpdesk' && (
+            <HelpdeskTicketsTab
+              tickets={ticketsData}
+              replies={repliesData}
+              customers={customersData}
+              bookings={bookingsData}
+              adminName={adminName}
+              onCreateTicket={handleCreateTicket}
+              onUpdateTicket={handleUpdateTicket}
+              onAddReply={handleAddReply}
+              onDeleteTicket={handleDeleteTicket}
+              initialTicketId={deepLinkTicketId}
+              initialCustomerId={deepLinkCustomerId}
+              onClearInitial={() => {
+                setDeepLinkTicketId(null);
+                setDeepLinkCustomerId(null);
+              }}
+            />
+          )}
+
+          {/* TAB 6: ANALISIS LAYANAN */}
+          {activeTab === 'analytics' && (
+            <ServiceAnalyticsTab
+              tickets={ticketsData}
+              onOpenTicketDetail={handleOpenTicketDetail}
+            />
           )}
         </main>
       </div>
