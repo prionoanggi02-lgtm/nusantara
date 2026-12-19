@@ -500,6 +500,143 @@ export function resetCrmData() {
   return { customers, tickets, replies };
 }
 
+export function submitCustomerTicket({
+  name,
+  phone,
+  email = '',
+  bookingCode = '',
+  category,
+  priority = 'Medium',
+  subject,
+  description,
+}) {
+  const customers = getCustomers();
+  const phoneNorm = normalizePhone(phone);
+  const nameKey = String(name || '').trim().toLowerCase();
+
+  let customer = customers.find(
+    (c) => (phoneNorm && normalizePhone(c.phone) === phoneNorm) || String(c.name || '').trim().toLowerCase() === nameKey
+  );
+
+  const nowIso = new Date().toISOString();
+  if (!customer) {
+    customer = {
+      id: getNextCustomerId(customers),
+      name: String(name || 'Pelanggan').trim(),
+      phone: String(phone || '-').trim(),
+      email: String(email || '').trim(),
+      segment: 'Regular',
+      address: '-',
+      notes: 'Terdaftar otomatis melalui Pusat Bantuan Pelanggan.',
+      createdAt: nowIso,
+    };
+    saveCustomers([customer, ...customers]);
+  } else if (email && !customer.email) {
+    const updatedCustomers = customers.map((c) =>
+      c.id === customer.id ? { ...c, email: String(email).trim() } : c
+    );
+    saveCustomers(updatedCustomers);
+  }
+
+  const tickets = getTickets();
+  const ticketId = getNextTicketId(tickets);
+  const newTicket = {
+    id: ticketId,
+    customerId: customer.id,
+    customerName: customer.name,
+    bookingCode: String(bookingCode || '').trim().toUpperCase(),
+    category: TICKET_CATEGORIES.includes(category) ? category : TICKET_CATEGORIES[0],
+    priority: TICKET_PRIORITIES.includes(priority) ? priority : 'Medium',
+    status: 'Open',
+    subject: String(subject || '').trim(),
+    description: String(description || '').trim(),
+    assignedTo: 'CS Operasional',
+    csatRating: null,
+    csatFeedback: '',
+    createdAt: nowIso,
+    updatedAt: nowIso,
+    resolvedAt: null,
+  };
+  saveTickets([newTicket, ...tickets]);
+
+  const replies = getTicketReplies();
+  const sysReply = {
+    id: `RPL-${Date.now()}`,
+    ticketId,
+    senderRole: 'system',
+    senderName: 'Sistem Helpdesk',
+    message: `Tiket ${ticketId} diajukan oleh pelanggan (${customer.name}) melalui halaman Pusat Bantuan.`,
+    isInternal: false,
+    createdAt: nowIso,
+  };
+  saveTicketReplies([...replies, sysReply]);
+
+  return { ticket: newTicket, customer };
+}
+
+export function findCustomerTickets(query) {
+  const clean = String(query || '').trim();
+  if (!clean) return [];
+  const qUpper = clean.toUpperCase().replace(/^#/, '');
+  const qPhone = normalizePhone(clean);
+  const tickets = getTickets();
+  const customers = getCustomers();
+
+  const matchingCustomerIds = new Set();
+  if (qPhone.length >= 8) {
+    customers.forEach((c) => {
+      if (normalizePhone(c.phone) === qPhone) matchingCustomerIds.add(c.id);
+    });
+  }
+
+  return tickets
+    .filter((t) => {
+      const tid = String(t.id || '').toUpperCase().replace(/^#/, '');
+      if (tid === qUpper) return true;
+      if (t.bookingCode && String(t.bookingCode).toUpperCase() === qUpper) return true;
+      if (matchingCustomerIds.has(t.customerId)) return true;
+      return false;
+    })
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+}
+
+export function addCustomerReply(ticketId, customerName, message) {
+  const nowIso = new Date().toISOString();
+  const replies = getTicketReplies();
+  const newReply = {
+    id: `RPL-${Date.now()}-${Math.floor(Math.random() * 100)}`,
+    ticketId,
+    senderRole: 'customer',
+    senderName: String(customerName || 'Pelanggan').trim(),
+    message: String(message || '').trim(),
+    isInternal: false,
+    createdAt: nowIso,
+  };
+  const updatedReplies = [...replies, newReply];
+  saveTicketReplies(updatedReplies);
+
+  const tickets = getTickets().map((t) => (t.id === ticketId ? { ...t, updatedAt: nowIso } : t));
+  saveTickets(tickets);
+  return { reply: newReply, replies: updatedReplies, tickets };
+}
+
+export function submitTicketCsat(ticketId, rating, feedback = '') {
+  const cleanRating = Math.max(1, Math.min(5, Number(rating) || 0));
+  const nowIso = new Date().toISOString();
+  const tickets = getTickets().map((t) =>
+    t.id === ticketId
+      ? {
+          ...t,
+          csatRating: cleanRating,
+          csatFeedback: String(feedback || '').trim(),
+          updatedAt: nowIso,
+        }
+      : t
+  );
+  saveTickets(tickets);
+  return tickets;
+}
+
 export function getCustomerBookings(customer, allBookings) {
   if (!customer) return [];
   const custPhone = normalizePhone(customer.phone);

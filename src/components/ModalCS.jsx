@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import Link from 'next/link';
+import { X, Headset, Search } from 'lucide-react';
 
 export default function ModalCS({ open, onClose }) {
   const closeBtnRef = useRef(null);
@@ -97,6 +98,34 @@ export default function ModalCS({ open, onClose }) {
                 Buka Chat
               </span>
             </a>
+
+            <Link
+              href="/bantuan?tab=buat"
+              onClick={onClose}
+              className="min-h-[56px] flex items-center justify-between gap-3 p-4 rounded-2xl bg-royal-50 hover:bg-royal-100 border border-royal-200 transition-colors"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-royal-700 text-white flex items-center justify-center shrink-0">
+                  <Headset className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="text-sm font-bold text-royal-900 block">Buat Tiket Keluhan / Bantuan</span>
+                  <span className="text-xs text-slate-600 block">Tercatat resmi &amp; pantau progres penanganan CS</span>
+                </div>
+              </div>
+              <span className="text-xs font-bold text-royal-700 bg-white px-3.5 py-2 rounded-lg border border-royal-200 shrink-0">
+                Ajukan
+              </span>
+            </Link>
+
+            <Link
+              href="/bantuan?tab=lacak"
+              onClick={onClose}
+              className="min-h-[52px] flex items-center justify-center gap-2 p-3 rounded-2xl bg-cerulean-50 hover:bg-cerulean-100 border border-cerulean-200 text-cerulean-800 font-bold text-xs transition-colors"
+            >
+              <Search className="w-4 h-4" aria-hidden="true" />
+              <span>Sudah punya nomor tiket? Lacak &amp; Balas Tiket</span>
+            </Link>
           </div>
         </div>
       </div>

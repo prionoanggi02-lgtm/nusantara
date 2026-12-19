@@ -1,8 +1,9 @@
 'use client';
 
 import { Suspense, useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search } from 'lucide-react';
+import { Search, Headset } from 'lucide-react';
 import CustomerShell, { useCSModal } from '@/components/CustomerShell';
 import ETicketCard from '@/components/ETicketCard';
 import { findCustomerBooking, getAllCustomerBookings } from '@/lib/storage';
@@ -201,7 +202,36 @@ function CekPesananContent() {
       )}
 
       {/* Result */}
-      {searched && result && <ETicketCard booking={result} />}
+      {searched && result && (
+        <div className="space-y-5">
+          <ETicketCard booking={result} />
+          <div className="no-print max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-royal-50 border border-royal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-royal-700 text-white flex items-center justify-center shrink-0">
+                <Headset className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="text-sm font-extrabold text-royal-900">Ada kendala dengan pesanan ini?</h3>
+                <p className="text-xs text-slate-600">
+                  Ajukan tiket reschedule, refund, atau laporan armada dengan kode booking{' '}
+                  <strong className="font-mono text-royal-800">{result.bookingCode}</strong> terisi otomatis.
+                </p>
+              </div>
+            </div>
+            <Link
+              href={`/bantuan?tab=buat&booking=${encodeURIComponent(result.bookingCode || '')}&name=${encodeURIComponent(
+                result.passenger?.fullName || ''
+              )}&phone=${encodeURIComponent(result.passenger?.phone || '')}&email=${encodeURIComponent(
+                result.passenger?.email || ''
+              )}`}
+              className="min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-cerulean-500 hover:bg-cerulean-600 text-white text-xs font-bold shrink-0 transition-colors"
+            >
+              <Headset className="w-4 h-4" aria-hidden="true" />
+              <span>Buat Tiket Bantuan</span>
+            </Link>
+          </div>
+        </div>
+      )}
 
       {searched && !result && (
         <div className="max-w-xl mx-auto bg-white rounded-3xl border border-slate-200 p-8 text-center space-y-4">

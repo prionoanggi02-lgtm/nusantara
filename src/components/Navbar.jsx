@@ -10,6 +10,7 @@ export default function Navbar({ onOpenCS }) {
   const isTiket = pathname.startsWith('/tiket-travel') || pathname.startsWith('/checkout');
   const isRental = pathname.startsWith('/rental-mobil') || pathname.startsWith('/rental-checkout');
   const isPesanan = pathname.startsWith('/cek-pesanan');
+  const isBantuan = pathname.startsWith('/bantuan');
 
   const navClass = (active) =>
     `min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap ${
@@ -47,6 +48,7 @@ export default function Navbar({ onOpenCS }) {
             <Link href="/tiket-travel" className={navClass(isTiket)}>TIKET TRAVEL</Link>
             <Link href="/rental-mobil" className={navClass(isRental)}>RENTAL MOBIL</Link>
             <Link href="/cek-pesanan" className={navClass(isPesanan)}>CEK PESANAN</Link>
+            <Link href="/bantuan" className={navClass(isBantuan)}>BANTUAN</Link>
           </nav>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
@@ -83,6 +85,7 @@ export default function Navbar({ onOpenCS }) {
           <Link href="/tiket-travel" className={navClass(isTiket)}>TIKET TRAVEL</Link>
           <Link href="/rental-mobil" className={navClass(isRental)}>RENTAL MOBIL</Link>
           <Link href="/cek-pesanan" className={navClass(isPesanan)}>CEK PESANAN</Link>
+          <Link href="/bantuan" className={navClass(isBantuan)}>BANTUAN</Link>
         </nav>
       </div>
     </header>
